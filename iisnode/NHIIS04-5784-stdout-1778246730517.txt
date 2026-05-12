@@ -1,0 +1,8 @@
+
+  Lead Tracker API running on \\.\pipe\a2ea936d-2677-43ca-ae05-21ae2c8a6674
+  Runtime config: {"authMode":"iis","authDebug":true,"bindHost":"127.0.0.1","port":3000,"rawProcessEnvPort":"\\\\.\\pipe\\a2ea936d-2677-43ca-ae05-21ae2c8a6674","effectiveListenTarget":"\\\\.\\pipe\\a2ea936d-2677-43ca-ae05-21ae2c8a6674"}
+Connected to SQL Server
+  Ready!
+
+Connected to SQL Server
+[auth-diagnostic] {"timestamp":"2026-05-08T13:41:04.397Z","method":"GET","path":"/api/me","remoteIpSeenByExpress":"","reqIp":"","reqIps":[],"socketRemoteAddress":"","headers":{"x-forwarded-user":null,"x-iisnode-auth_user":"PAARLMEDIA\\Ro-AnneJ","x-iisnode-auth_type":"Negotiate","x-iisnode-logon_user":"PAARLMEDIA\\Ro-AnneJ","x-iisnode-remote_user":"PAARLMEDIA\\Ro-AnneJ","x-original-url":"/api/me","x-arr-log-id":null,"x-forwarded-for":null,"x-forwarded-proto":null,"authorization":null,"host":"leadtracker.novusprint.co.za"},"authMode":"iis","proxyTrustPassed":true,"trustPath":"trusted_iisnode_named_pipe","identitySource":"x-iisnode-logon_user","rawForwardedIdentity":"PAARLMEDIA\\Ro-AnneJ","normalizedUsername":"ro-annej","finalAuthDecision":"authenticated","reason":"ok"}

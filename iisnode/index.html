@@ -1,0 +1,87 @@
+<html>
+<head>
+    <title>iisnode logs</title>
+    <style type="text/css">
+        body
+        {
+            font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
+        table
+        {
+            border-collapse: collapse;
+        }
+        td, th
+        {
+            border: 1px solid lightgray;
+            padding: 3px 7px 2px 7px;
+        }
+        th
+        {
+            text-align: left;
+            padding-top: 5px;
+            padding-bottom: 4px;
+            background-color: Gray;
+            color: #ffffff;
+        }
+        td.stderr
+        {
+            color: Red;
+        }
+    </style>
+</head>
+<body>
+    <table id="logFilesTable">
+        <tr>
+            <th>
+                Computer name
+            </th>
+            <th>
+                PID
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Created
+            </th>
+            <th>
+                Link
+            </th>
+        </tr>
+    </table>
+    <p id="lastUpdated"></p>
+    <script type="text/javascript">
+
+        // this is replaced with actual data at runtime by code in interceptor.js
+        var logFiles = [{"file":"NHIIS04-1116-stderr-1778570083686.txt","computername":"NHIIS04","pid":1116,"type":"stderr","created":1778570083686},{"file":"NHIIS04-1116-stdout-1778570083682.txt","computername":"NHIIS04","pid":1116,"type":"stdout","created":1778570083682},{"file":"NHIIS04-1256-stderr-1778479129095.txt","computername":"NHIIS04","pid":1256,"type":"stderr","created":1778479129095},{"file":"NHIIS04-1256-stdout-1778479129091.txt","computername":"NHIIS04","pid":1256,"type":"stdout","created":1778479129091},{"file":"NHIIS04-2780-stderr-1778490473437.txt","computername":"NHIIS04","pid":2780,"type":"stderr","created":1778490473437},{"file":"NHIIS04-2780-stdout-1778490473434.txt","computername":"NHIIS04","pid":2780,"type":"stdout","created":1778490473434},{"file":"NHIIS04-4728-stderr-1778481398034.txt","computername":"NHIIS04","pid":4728,"type":"stderr","created":1778481398034},{"file":"NHIIS04-4728-stdout-1778481398029.txt","computername":"NHIIS04","pid":4728,"type":"stdout","created":1778481398029},{"file":"NHIIS04-4736-stderr-1778488573710.txt","computername":"NHIIS04","pid":4736,"type":"stderr","created":1778488573710},{"file":"NHIIS04-4736-stdout-1778488573707.txt","computername":"NHIIS04","pid":4736,"type":"stdout","created":1778488573707},{"file":"NHIIS04-5784-stderr-1778246730520.txt","computername":"NHIIS04","pid":5784,"type":"stderr","created":1778246730520},{"file":"NHIIS04-5784-stdout-1778246730517.txt","computername":"NHIIS04","pid":5784,"type":"stdout","created":1778246730517},{"file":"NHIIS04-7136-stderr-1778475603606.txt","computername":"NHIIS04","pid":7136,"type":"stderr","created":1778475603606},{"file":"NHIIS04-7136-stdout-1778475603599.txt","computername":"NHIIS04","pid":7136,"type":"stdout","created":1778475603599},{"file":"NHIIS04-8048-stderr-1778241425043.txt","computername":"NHIIS04","pid":8048,"type":"stderr","created":1778241425043},{"file":"NHIIS04-8048-stdout-1778241425040.txt","computername":"NHIIS04","pid":8048,"type":"stdout","created":1778241425040},{"file":"NHIIS04-8436-stderr-1778236048408.txt","computername":"NHIIS04","pid":8436,"type":"stderr","created":1778236048408},{"file":"NHIIS04-8436-stdout-1778236048405.txt","computername":"NHIIS04","pid":8436,"type":"stdout","created":1778236048405},{"file":"NHIIS04-8612-stderr-1778243788737.txt","computername":"NHIIS04","pid":8612,"type":"stderr","created":1778243788737},{"file":"NHIIS04-8612-stdout-1778243788733.txt","computername":"NHIIS04","pid":8612,"type":"stdout","created":1778243788733},{"file":"NHIIS04-9056-stderr-1778575209454.txt","computername":"NHIIS04","pid":9056,"type":"stderr","created":1778575209454},{"file":"NHIIS04-9056-stdout-1778575209450.txt","computername":"NHIIS04","pid":9056,"type":"stdout","created":1778575209450}];
+        var lastUpdated = 1778575209998;
+        var date = new Date();
+
+        date.setTime(lastUpdated);
+        document.getElementById('lastUpdated').innerHTML = 'Index was last updated ' + date;
+
+        logFiles.sort(function (a, b) {
+            return b.created - a.created;
+        });
+
+        var logFilesTable = document.getElementById("logFilesTable");
+        for (var i = 0; i < logFiles.length; i++) {
+            var logFile = logFiles[i];
+            date.setTime(logFile.created);
+            var row = logFilesTable.insertRow(-1);
+            var computerNameCell = row.insertCell(0);
+            var pidCell = row.insertCell(1);
+            var typeCell = row.insertCell(2);
+            var dateCell = row.insertCell(3);
+            var logCell = row.insertCell(4);
+            computerNameCell.innerHTML = logFile.computername;
+            pidCell.innerHTML = logFile.pid.toString();
+            typeCell.innerHTML = logFile.type;
+            typeCell.setAttribute('class', logFile.type);
+            dateCell.innerHTML = date.toString();
+            logCell.innerHTML = '<a href="' + logFile.file + '">log</a>';
+        };
+
+    </script>
+</body>
+</html>

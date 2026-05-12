@@ -1,0 +1,3 @@
+(node:8436) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[PUT /api/leads/:id] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]String or binary data would be truncated in table 'LeadTrackerCRM.dbo.Leads', column 'quoteNo'. Truncated value: 'q147123-q789651-zdfhfdbsfdghsdfhsdfhdhadfhadfhsdndsghdghbdfhdfghdgshjgfsjgfshgsdfhdghfgdshgsfhfghjfg'.

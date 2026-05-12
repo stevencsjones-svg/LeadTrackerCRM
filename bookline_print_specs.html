@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=900">
+<title>The Bookline Print Model — Specifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --blue:#00589A;--red:#C1181D;--teal:#00ABC7;--navy:#00477C;
+  --bg:#ffffff;--card:#f5f8fc;--card2:#eef4fa;
+  --border:rgba(0,88,154,0.15);--border2:rgba(0,88,154,0.1);
+  --text:#1a2a3a;--muted:#5a7a94;--dim:#94a3b8;
+}
+
+body{
+  background:var(--bg);
+  font-family:'Barlow',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;justify-content:center;
+  padding:40px 20px 60px;
+}
+
+.page{
+  width:820px;
+  position:relative;
+}
+
+/* ── NOISE TEXTURE ── */
+.page::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;border-radius:16px;
+}
+
+/* ── HEADER ── */
+.header{
+  position:relative;z-index:1;
+  padding:44px 48px 0;
+}
+
+.logo-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;
+}
+
+.logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;font-weight:700;letter-spacing:0.5px;
+  color:#1a2a3a;
+}
+.logo em{color:var(--teal);font-style:normal;}
+.logo-tag{font-size:10px;font-weight:300;color:var(--muted);letter-spacing:1px;margin-top:1px;}
+
+.badge{
+  background:linear-gradient(135deg,var(--red),#a01015);
+  border-radius:4px;padding:5px 12px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:white;
+}
+
+.hero-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:64px;font-weight:900;line-height:0.95;
+  letter-spacing:-1px;color:#0d1e35;
+  margin-bottom:6px;
+}
+.hero-title span{color:var(--teal);}
+
+.hero-sub{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px;font-weight:300;
+  color:var(--muted);letter-spacing:0.5px;
+  font-style:italic;margin-bottom:28px;
+}
+
+.hero-body{
+  font-size:13.5px;font-weight:400;line-height:1.65;
+  color:var(--muted);max-width:640px;
+  border-left:3px solid var(--teal);
+  padding-left:16px;margin-bottom:44px;color:#3a5a74;
+}
+
+/* ── DIVIDER ── */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,var(--teal),rgba(0,171,199,0.1),transparent);
+  margin:0 48px 40px;
+  position:relative;z-index:1;
+}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--teal);
+  padding:0 48px;margin-bottom:20px;
+  position:relative;z-index:1;
+}
+
+/* ── SPEC GRID ── */
+.spec-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  padding:0 48px;
+  position:relative;z-index:1;
+  margin-bottom:16px;
+}
+
+.spec-grid.three{
+  grid-template-columns:1fr 1fr 1fr;
+}
+
+.spec-grid.one{
+  grid-template-columns:1fr;
+}
+
+/* ── SPEC CARD ── */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,171,199,0.4);
+  box-shadow:0 20px 50px rgba(0,88,154,0.12),0 0 30px rgba(0,171,199,0.08);
+}
+
+/* Top accent stripe */
+.card-stripe{
+  height:3px;
+  background:var(--stripe-color,linear-gradient(90deg,var(--teal),var(--blue)));
+}
+
+.card-inner{padding:22px 24px 20px;}
+
+.card-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--eyebrow-color,var(--teal));
+  margin-bottom:10px;
+}
+
+.card-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px;font-weight:700;line-height:1.1;
+  color:#0d1e35;margin-bottom:16px;
+}
+
+.card-note{
+  font-size:11px;font-weight:300;
+  color:var(--muted);line-height:1.5;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(0,88,154,0.1);
+}
+.card-note strong{color:var(--text);font-weight:500;}
+
+/* ── DIMENSION BLOCKS ── */
+.dim-row{display:flex;gap:10px;align-items:flex-end;}
+.dim-block{
+  border:1.5px solid var(--teal);
+  border-radius:6px;
+  padding:14px 16px;
+  text-align:center;
+  background:rgba(0,88,154,0.08);
+  position:relative;
+  flex:1;
+}
+.dim-block.smaller{flex:0.85;}
+.dim-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:22px;font-weight:800;
+  color:#0d1e35;line-height:1;
+}
+.dim-unit{
+  font-size:10px;font-weight:400;
+  color:var(--teal);margin-top:3px;
+  letter-spacing:1px;
+}
+.dim-label{
+  position:absolute;top:50%;left:-28px;
+  transform:translateY(-50%) rotate(-90deg);
+  font-size:9px;color:var(--dim);letter-spacing:1px;white-space:nowrap;
+}
+
+/* ── CMYK COLOURS ── */
+.cmyk-row{display:flex;gap:8px;margin-bottom:12px;}
+.cmyk-dot{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;color:white;letter-spacing:0.5px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ── RUN LENGTH DISPLAY ── */
+.run-display{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(0,88,154,0.06);
+  border-radius:8px;padding:14px 18px;
+  border:1px solid rgba(0,88,154,0.2);
+}
+.run-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:48px;font-weight:900;
+  line-height:1;color:#0d1e35;
+}
+.run-sep{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:32px;font-weight:300;color:var(--muted);
+  flex-shrink:0;
+}
+.run-label{
+  font-size:10px;font-weight:400;
+  color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;
+  margin-top:3px;
+}
+
+/* ── COVER STOCK ── */
+.stock-row{display:flex;gap:10px;}
+.stock-block{
+  flex:1;border-radius:8px;padding:14px;
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;overflow:hidden;
+}
+.stock-block.s230{background:linear-gradient(145deg,#1e4d8c,#0d3572);}
+.stock-block.s250{background:linear-gradient(145deg,#312e81,#1e1b6e);}
+.stock-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:36px;font-weight:900;color:white;line-height:1;
+}
+.stock-gsm{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:400;color:var(--teal);
+  letter-spacing:1px;
+}
+.stock-desc{
+  font-size:10px;color:rgba(255,255,255,0.75);
+  margin-top:6px;text-align:center;line-height:1.4;
+}
+
+/* ── BINDING VISUAL ── */
+.binding-visual{
+  display:flex;align-items:center;gap:16px;
+  padding:8px 0;
+}
+.book-icon{
+  width:56px;height:72px;
+  border-radius:3px 8px 8px 3px;
+  background:linear-gradient(135deg,#1a4a8a,#0d2a5a);
+  border:1px solid rgba(0,171,199,0.4);
+  position:relative;flex-shrink:0;
+  box-shadow:4px 4px 12px rgba(0,0,0,0.5),inset 1px 0 0 rgba(255,255,255,0.1);
+}
+.book-spine{
+  position:absolute;left:0;top:0;bottom:0;width:8px;
+  background:linear-gradient(180deg,var(--teal),var(--blue));
+  border-radius:3px 0 0 3px;
+}
+.book-pages{
+  position:absolute;right:-3px;top:3px;bottom:3px;width:4px;
+  background:repeating-linear-gradient(180deg,#e8f0f8 0px,#e8f0f8 2px,#c0ccd8 2px,#c0ccd8 3px);
+  border-radius:0 2px 2px 0;
+}
+.pur-badge{
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  border-radius:20px;padding:6px 14px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;font-weight:800;color:white;
+  letter-spacing:0.5px;
+}
+
+/* ── FULFILMENT TIMELINE ── */
+.timeline{
+  display:flex;align-items:center;
+  gap:0;padding:6px 0;
+}
+.tl-node{
+  display:flex;flex-direction:column;align-items:center;
+  gap:6px;flex-shrink:0;
+}
+.tl-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 12px rgba(0,171,199,0.6);
+}
+.tl-dot.end{background:var(--red);box-shadow:0 0 12px rgba(193,24,29,0.6);}
+.tl-text{
+  font-size:10px;color:#4a6a8a;
+  text-align:center;line-height:1.3;
+  letter-spacing:0.3px;
+}
+.tl-line{
+  flex:1;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--red));
+  position:relative;overflow:hidden;
+}
+.tl-pulse{
+  position:absolute;top:0;left:-60%;
+  width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.8),transparent);
+  animation:pulse-line 2.5s ease-in-out infinite;
+}
+@keyframes pulse-line{
+  0%{left:-60%;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{left:110%;opacity:0;}
+}
+.tl-duration{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:28px;font-weight:900;color:#0d1e35;
+  text-align:center;margin-bottom:4px;
+}
+.tl-duration span{color:var(--teal);}
+
+/* ── TEXT PAPER CARD (full width, special treatment) ── */
+.paper-card{
+  background:linear-gradient(135deg,#e2edf7,#d8e8f4);
+  border:1px solid rgba(0,171,199,0.3);
+  border-radius:12px;overflow:hidden;
+  position:relative;
+}
+.paper-card::before{
+  content:'';position:absolute;
+  top:0;right:0;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(0,171,199,0.06),transparent 70%);
+  pointer-events:none;
+}
+
+.paper-grid{display:flex;gap:0;}
+
+.paper-left{
+  flex:1;padding:24px 28px;
+  border-right:1px solid var(--border2);
+}
+
+.paper-right{
+  width:260px;padding:24px 24px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+
+.gsm-row{display:flex;gap:10px;margin:14px 0;}
+.gsm-block{
+  flex:1;border-radius:8px;padding:16px 12px;
+  text-align:center;
+  background:rgba(0,88,154,0.09);
+  border:1px solid rgba(0,88,154,0.25);
+  position:relative;overflow:hidden;
+}
+.gsm-block::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--teal);
+}
+.gsm-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:38px;font-weight:900;color:#0d1e35;line-height:1;
+}
+.gsm-unit{
+  font-size:11px;font-weight:400;color:var(--teal);
+  letter-spacing:1.5px;margin-top:2px;
+}
+.gsm-name{
+  font-size:10px;color:var(--muted);margin-top:6px;
+}
+
+.not-allowed{
+  margin-top:14px;
+}
+.not-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--red);text-transform:uppercase;margin-bottom:8px;
+}
+.not-items{display:flex;flex-wrap:wrap;gap:6px;}
+.not-tag{
+  background:rgba(193,24,29,0.12);
+  border:1px solid rgba(193,24,29,0.3);
+  border-radius:4px;padding:4px 10px;
+  font-size:11px;color:rgba(232,240,248,0.7);
+  display:flex;align-items:center;gap:6px;
+}
+.not-tag::before{content:'✕';color:var(--red);font-size:10px;font-weight:700;}
+
+.phase2-pill{
+  background:linear-gradient(135deg,rgba(0,71,124,0.08),rgba(0,88,154,0.06));
+  border:1px solid rgba(0,88,154,0.3);
+  border-radius:20px;padding:8px 14px;
+  font-size:11px;color:#2a4a6a;
+  line-height:1.4;
+}
+.phase2-pill strong{color:var(--teal);display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+
+/* ── REFERENCE TABLE ── */
+.ref-table-wrap{
+  padding:0 48px;
+  position:relative;z-index:1;
+  margin-bottom:8px;
+}
+.ref-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:400;font-style:italic;
+  color:#5a7a94;letter-spacing:0.5px;
+  text-align:center;margin-bottom:16px;
+}
+.ref-table{
+  width:100%;border-collapse:collapse;
+  border-radius:10px;overflow:hidden;
+}
+.ref-table th{
+  background:var(--blue);
+  padding:11px 16px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:white;
+  text-align:left;
+}
+.ref-table th:last-child{text-align:left;}
+.ref-table td{
+  padding:10px 16px;
+  font-size:12px;color:#1a2a3a;
+  border-bottom:1px solid rgba(0,88,154,0.1);
+}
+.ref-table tr:nth-child(even) td{background:rgba(0,88,154,0.03);}
+.ref-table tr:last-child td{border-bottom:none;}
+.ref-table td:first-child{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:13px;color:var(--teal);
+  letter-spacing:0.5px;
+}
+.spec-val{color:#0d1e35;font-weight:500;}
+.spec-note{color:var(--muted);font-size:10.5px;margin-top:2px;}
+
+/* ── FOOTER ── */
+.footer{
+  padding:32px 48px 44px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+  border-top:1px solid rgba(0,88,154,0.1);
+  margin-top:32px;
+}
+.footer-tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:14px;font-weight:300;font-style:italic;
+  color:#4a6a8a;
+}
+.footer-tag strong{color:var(--teal);font-style:normal;font-weight:600;}
+.footer-date{font-size:11px;color:#94a3b8;letter-spacing:1px;}
+
+/* ── ENTRANCE ANIMATIONS ── */
+.card,.paper-card,.ref-table-wrap{
+  opacity:0;animation:rise 0.6s cubic-bezier(.23,1,.32,1) both;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.2s;}
+.card:nth-child(3){animation-delay:0.15s;}
+.card:nth-child(4){animation-delay:0.25s;}
+.paper-card{animation-delay:0.3s;}
+.ref-table-wrap{animation-delay:0.4s;}
+
+.spec-grid .card:nth-child(1){animation-delay:0.08s;}
+.spec-grid .card:nth-child(2){animation-delay:0.16s;}
+.spec-grid .card:nth-child(3){animation-delay:0.24s;}
+
+/* ── GLOW ACCENTS ── */
+.glow-teal{color:var(--teal);}
+.glow-red{color:var(--red);}
+
+/* Section wrapper */
+.section{margin-bottom:0;}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <div class="logo-row">
+      <div>
+        <div class="logo"><em>novus</em> print</div>
+        <div class="logo-tag">where printing is personal</div>
+      </div>
+      <div class="badge">Phase 1 · Internal Reference</div>
+    </div>
+
+    <div class="hero-title">The Bookline <span>Print Model.</span></div>
+    <div class="hero-sub">Technical Specifications &amp; Capabilities</div>
+    <div class="hero-body">
+      The Bookline transitions traditional print-to-stock workflows into a print-on-demand model — delivering fixed-cost, short-run production without the financial risks of warehousing or obsolescence. These specifications define what the line can produce and the business rules that govern it.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── SECTION A: FORMAT & OUTPUT ── -->
+  <div class="section-label">Core Print Specifications</div>
+
+  <div class="spec-grid" style="margin-bottom:16px;">
+
+    <!-- DIMENSIONS -->
+    <div class="card" style="--eyebrow-color:var(--teal)">
+      <div class="card-stripe" style="background:linear-gradient(90deg,var(--teal),var(--blue))"></div>
+      <div class="card-inner">
+        <div class="card-eyebrow">Standard Format Dimensions</div>
+        <div class="dim-row" style="padding-left:28px;position:relative;">
+          <div class="dim-label">Available in</div>
+          <div class="dim-block">
+            <div class="dim-val">297 × 210</div>
+            <div class="dim-unit">mm · A4</div>
+          </div>
+          <div class="dim-block smaller">
+            <div class="dim-val">275 × 210</div>
+            <div class="dim-unit">mm · B4</div>
+          </div>
+        </div>
+        <div class="card-note">Both sizes available inline. <strong>No additional setup charge</strong> for size selection.</div>
+      </div>
+    </div>
+
+    <!-- COLOUR -->
+    <div class="card">
+      <div class="card-stripe" style="background:linear-gradient(90deg,#c0392b,#e67e22,#f1c40f,#2ecc71)"></div>
+      <div class="card-inner">
+        <div class="card-eyebrow">Colour Output</div>
+        <div class="cmyk-row">
+          <div class="cmyk-dot" style="background:#00A0C6;">C</div>
+          <div class="cmyk-dot" style="background:#C1181D;">M</div>
+          <div class="cmyk-dot" style="background:#F5C518;color:#1a1a1a;">Y</div>
+          <div class="cmyk-dot" style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.2);">K</div>
+          <div style="margin-left:4px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#0d1e35;">4-Colour</div>
+            <div style="font-size:10px;color:var(--muted);">Premium CMYK output</div>
+          </div>
+        </div>
+        <div class="card-note"><strong>Currently 4-Colour only.</strong> Monochrome capability coming soon.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="spec-grid" style="margin-bottom:16px;">
+
+    <!-- PUR BINDING -->
+    <div class="card">
+      <div class="card-stripe" style="background:linear-gradient(90deg,var(--blue),var(--navy))"></div>
+      <div class="card-inner">
+        <div class="card-eyebrow" style="--eyebrow-color:#818cf8;color:#818cf8;">Binding</div>
+        <div class="binding-visual">
+          <div class="book-icon">
+            <div class="book-spine"></div>
+            <div class="book-pages"></div>
+          </div>
+          <div>
+            <div class="pur-badge">PUR Bound</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;">Soft Cover only<br>High-durability finish</div>
+          </div>
+        </div>
+        <div class="card-note" style="color:var(--red);"><strong style="color:var(--red);">✕ No saddle-stitch</strong> &nbsp;·&nbsp; <strong style="color:var(--red);">✕ No thread-sewn</strong></div>
+        <div class="card-note" style="margin-top:12px;border-top:1px solid rgba(0,88,154,0.1);padding-top:12px;"><strong>Maximum spine width: 60mm</strong><br><span style="font-size:10px;color:#3a5a74;line-height:1.5;">70 gsm Bond: 1,300 pages max · 80 gsm Bond: 1,150 pages max</span></div>
+      </div>
+    </div>
+
+    <!-- RUN LENGTH -->
+    <div class="card">
+      <div class="card-stripe" style="background:linear-gradient(90deg,var(--teal),#00d4ff)"></div>
+      <div class="card-inner">
+        <div class="card-eyebrow">Flexible Run Lengths</div>
+        <div class="run-display">
+          <div>
+            <div class="run-num">100</div>
+            <div class="run-label">min copies</div>
+          </div>
+          <div class="run-sep">—</div>
+          <div>
+            <div class="run-num">2,500</div>
+            <div class="run-label">max copies</div>
+          </div>
+        </div>
+        <div class="card-note">Fixed cost per page — <strong>the unit price is identical</strong> whether you order 100 or 2,500 copies.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider" style="margin-top:8px;"></div>
+
+  <!-- ── SECTION B: MATERIALS ── -->
+  <div class="section-label">Materials & Production</div>
+
+  <div class="spec-grid" style="margin-bottom:16px;">
+
+    <!-- COVER STOCK -->
+    <div class="card">
+      <div class="card-stripe" style="background:linear-gradient(90deg,#7c3aed,#4f46e5)"></div>
+      <div class="card-inner">
+        <div class="card-eyebrow" style="color:#a78bfa;">C1S Board Cover Stock</div>
+        <div class="stock-row">
+          <div class="stock-block s230">
+            <div class="stock-val">230</div>
+            <div class="stock-gsm">gsm</div>
+            <div class="stock-desc">Standard<br>cover weight</div>
+          </div>
+          <div class="stock-block s250">
+            <div class="stock-val">250</div>
+            <div class="stock-gsm">gsm</div>
+            <div class="stock-desc">Premium<br>cover weight</div>
+          </div>
+        </div>
+        <div class="card-note"><strong>C1S (Coated One Side)</strong> board. Soft cover only. Gloss or matt lamination finish available.</div>
+      </div>
+    </div>
+
+    <!-- FULFILMENT -->
+    <div class="card">
+      <div class="card-stripe" style="background:linear-gradient(90deg,var(--teal),var(--red))"></div>
+      <div class="card-inner">
+        <div class="card-eyebrow">72-Hour Fulfilment</div>
+        <div class="tl-duration"><span>72</span> Hours</div>
+        <div class="timeline">
+          <div class="tl-node">
+            <div class="tl-dot"></div>
+            <div class="tl-text">Confirmed<br>Order</div>
+          </div>
+          <div class="tl-line"><div class="tl-pulse"></div></div>
+          <div class="tl-node">
+            <div class="tl-dot end"></div>
+            <div class="tl-text">Despatch</div>
+          </div>
+        </div>
+        <div class="card-note">Maximum 72-hour turnaround from confirmed order to despatch. <strong>ASR orders prioritised</strong> in the production queue.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider" style="margin-top:8px;"></div>
+
+  <!-- ── TEXT PAPER — FULL WIDTH FEATURED CARD ── -->
+  <div class="section-label">Text Paper Specification <span style="color:var(--red);font-size:9px;letter-spacing:2px;margin-left:8px;">BUSINESS RULE · PHASE 1</span></div>
+
+  <div style="padding:0 48px;position:relative;z-index:1;margin-bottom:16px;">
+    <div class="paper-card">
+      <div class="card-stripe" style="background:linear-gradient(90deg,var(--teal),var(--blue),var(--red))"></div>
+      <div class="paper-grid">
+
+        <div class="paper-left">
+          <div class="card-eyebrow" style="color:var(--teal);font-size:10px;letter-spacing:2.5px;">Approved Text Paper — Bond Only</div>
+          <div class="gsm-row">
+            <div class="gsm-block">
+              <div class="gsm-val">70</div>
+              <div class="gsm-unit">GSM</div>
+              <div class="gsm-name">Bond</div>
+            </div>
+            <div class="gsm-block">
+              <div class="gsm-val">80</div>
+              <div class="gsm-unit">GSM</div>
+              <div class="gsm-name">Bond</div>
+            </div>
+          </div>
+
+          <div class="not-allowed">
+            <div class="not-label">Not available in Phase 1</div>
+            <div class="not-items">
+              <div class="not-tag">Gloss coated</div>
+              <div class="not-tag">Matt coated</div>
+              <div class="not-tag">Cartridge</div>
+              <div class="not-tag">Silk</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-right">
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:#0d1e35;margin-bottom:10px;line-height:1.3;">Why this matters for your client conversations</div>
+            <div style="font-size:11.5px;color:var(--muted);line-height:1.65;">Bond paper is optimised for the Canon Press reel. Coated stocks affect ink adhesion and inline binding performance. <strong style="color:var(--text);">This is both a production quality and a commercial decision</strong> — it protects print quality and maintains the integrity of the fixed cost-per-page model.</div>
+          </div>
+          <div class="phase2-pill" style="margin-top:16px;">
+            <strong>Coming in Phase 2</strong>
+            Creamy / off-white bond papers. Ideal for textbooks and educational content.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top:8px;"></div>
+
+  <!-- ── REFERENCE TABLE ── -->
+  <div class="ref-table-wrap">
+    <div class="ref-label">Technical Production Parameters · Quick Reference</div>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Specification</th>
+          <th>Phase 1 Rule</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Binding</td>
+          <td><div class="spec-val">PUR Bound — Soft Cover Only</div></td>
+          <td><div class="spec-note">No saddle-stitch or thread-sewn options</div></td>
+        </tr>
+        <tr>
+          <td>Format</td>
+          <td><div class="spec-val">297×210mm (A4) or 275×210mm</div></td>
+          <td><div class="spec-note">Two sizes available inline</div></td>
+        </tr>
+        <tr>
+          <td>Colour</td>
+          <td><div class="spec-val">4-Colour CMYK</div></td>
+          <td><div class="spec-note">Mono coming soon</div></td>
+        </tr>
+        <tr>
+          <td>Text Paper</td>
+          <td><div class="spec-val">70 gsm or 80 gsm Bond only</div></td>
+          <td><div class="spec-note" style="color:var(--red);">No gloss, matt coated or cartridge. Creamy → Phase 2</div></td>
+        </tr>
+        <tr>
+          <td>Cover Stock</td>
+          <td><div class="spec-val">230 gsm or 250 gsm C1S Board</div></td>
+          <td><div class="spec-note">Soft cover only</div></td>
+        </tr>
+        <tr>
+          <td>Run Length</td>
+          <td><div class="spec-val">100 – 2,500 copies per title</div></td>
+          <td><div class="spec-note">Fixed cost per page regardless of quantity</div></td>
+        </tr>
+        <tr>
+          <td>Turnaround</td>
+          <td><div class="spec-val">72 hours maximum</div></td>
+          <td><div class="spec-note">Maximum from confirmed order to despatch</div></td>
+        </tr>
+        <tr>
+          <td>Maximum Spine Width</td>
+          <td><div class="spec-val">60 mm</div></td>
+          <td><div class="spec-note">70 gsm Bond: 1,300 pages · 80 gsm Bond: 1,150 pages</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-tag">Machines don't win markets. <strong>People do.</strong></div>
+    <div class="footer-date">Novus Print · Phase 1 · March 2026 · Internal Use Only</div>
+  </div>
+
+</div>
+</body>
+</html>

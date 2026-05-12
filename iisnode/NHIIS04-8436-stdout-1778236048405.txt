@@ -1,0 +1,9 @@
+
+  Lead Tracker API running on \\.\pipe\fe15e57f-08d6-4a26-a55e-e4e076d1c585
+  Runtime config: {"authMode":"iis","authDebug":true,"bindHost":"127.0.0.1","port":3000,"rawProcessEnvPort":"\\\\.\\pipe\\fe15e57f-08d6-4a26-a55e-e4e076d1c585","effectiveListenTarget":"\\\\.\\pipe\\fe15e57f-08d6-4a26-a55e-e4e076d1c585"}
+Connected to SQL Server
+  Ready!
+
+Connected to SQL Server
+[auth-diagnostic] {"timestamp":"2026-05-08T10:27:29.029Z","method":"GET","path":"/api/me","remoteIpSeenByExpress":"","reqIp":"","reqIps":[],"socketRemoteAddress":"","headers":{"x-forwarded-user":null,"x-iisnode-auth_user":"PAARLMEDIA\\Ro-AnneJ","x-iisnode-auth_type":"Negotiate","x-iisnode-logon_user":"PAARLMEDIA\\Ro-AnneJ","x-iisnode-remote_user":"PAARLMEDIA\\Ro-AnneJ","x-original-url":"/api/me","x-arr-log-id":null,"x-forwarded-for":null,"x-forwarded-proto":null,"authorization":null,"host":"leadtracker.novusprint.co.za"},"authMode":"iis","proxyTrustPassed":true,"trustPath":"trusted_iisnode_named_pipe","identitySource":"x-iisnode-logon_user","rawForwardedIdentity":"PAARLMEDIA\\Ro-AnneJ","normalizedUsername":"ro-annej","finalAuthDecision":"authenticated","reason":"ok"}
+[auth-diagnostic] {"timestamp":"2026-05-08T11:01:39.611Z","method":"GET","path":"/api/me","remoteIpSeenByExpress":"","reqIp":"","reqIps":[],"socketRemoteAddress":"","headers":{"x-forwarded-user":null,"x-iisnode-auth_user":"PAARLMEDIA\\Samuelj","x-iisnode-auth_type":"Negotiate","x-iisnode-logon_user":"PAARLMEDIA\\Samuelj","x-iisnode-remote_user":"PAARLMEDIA\\Samuelj","x-original-url":"/api/me","x-arr-log-id":null,"x-forwarded-for":null,"x-forwarded-proto":null,"authorization":null,"host":"leadtracker.novusprint.co.za"},"authMode":"iis","proxyTrustPassed":true,"trustPath":"trusted_iisnode_named_pipe","identitySource":"x-iisnode-logon_user","rawForwardedIdentity":"PAARLMEDIA\\Samuelj","normalizedUsername":"samuelj","finalAuthDecision":"authenticated","reason":"ok"}

@@ -1,0 +1,7 @@
+
+  Lead Tracker API running on \\.\pipe\43bd65c9-8da4-4c23-804d-1f51639b3c53
+  Runtime config: {"authMode":"iis","authDebug":true,"bindHost":"127.0.0.1","port":3000,"rawProcessEnvPort":"\\\\.\\pipe\\43bd65c9-8da4-4c23-804d-1f51639b3c53","effectiveListenTarget":"\\\\.\\pipe\\43bd65c9-8da4-4c23-804d-1f51639b3c53"}
+Connected to SQL Server
+  Ready!
+
+Connected to SQL Server

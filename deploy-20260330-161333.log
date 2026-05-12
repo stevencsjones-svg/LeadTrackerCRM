@@ -1,0 +1,59 @@
+[2026-03-30 16:13:33] === LeadTracker deploy start ===
+[2026-03-30 16:13:33] Source: \\PMCNB004\LeadTracker
+[2026-03-30 16:13:33] Target: C:\apps\leadtracker
+[2026-03-30 16:13:54] Backup folder created: C:\apps\leadtracker\backup-20260330-161333
+[2026-03-30 16:13:54] Backing up C:\apps\leadtracker\index.html
+[2026-03-30 16:13:54] Backing up C:\apps\leadtracker\lead-tracker.html
+[2026-03-30 16:13:54] Backing up C:\apps\leadtracker\README.md
+[2026-03-30 16:13:54] Backing up C:\apps\leadtracker\src\app.js
+[2026-03-30 16:13:54] Backing up C:\apps\leadtracker\docs
+[2026-03-30 16:13:54] Backing up C:\apps\leadtracker\ops
+[2026-03-30 16:13:54] Taking ownership / granting rights on C:\apps\leadtracker\index.html
+[2026-03-30 16:13:54] Taking ownership / granting rights on C:\apps\leadtracker\lead-tracker.html
+[2026-03-30 16:13:54] Taking ownership / granting rights on C:\apps\leadtracker\README.md
+[2026-03-30 16:13:54] Taking ownership / granting rights on C:\apps\leadtracker\src\app.js
+[2026-03-30 16:13:55] SKIP missing source: \\PMCNB004\LeadTracker\index.html
+[2026-03-30 16:13:55] SKIP missing source: \\PMCNB004\LeadTracker\lead-tracker.html
+[2026-03-30 16:13:55] SKIP missing source: \\PMCNB004\LeadTracker\README.md
+[2026-03-30 16:13:55] SKIP missing source: \\PMCNB004\LeadTracker\src\app.js
+[2026-03-30 16:13:55] SKIP missing source dir: \\PMCNB004\LeadTracker\docs
+[2026-03-30 16:13:55] SKIP missing source dir: \\PMCNB004\LeadTracker\ops
+[2026-03-30 16:13:55] Verifying web.config was not overwritten
+[2026-03-30 16:13:55] web.config present and left untouched: C:\apps\leadtracker\web.config
+[2026-03-30 16:13:55] Verification:
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\index.html
+LastWriteTime : 30/03/2026 15:14:41
+Length        : 279
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\lead-tracker.html
+LastWriteTime : 30/03/2026 15:41:56
+Length        : 272531
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\README.md
+LastWriteTime : 30/03/2026 08:39:26
+Length        : 1194
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\src\app.js
+LastWriteTime : 30/03/2026 14:58:21
+Length        : 32703
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\docs
+LastWriteTime : 30/03/2026 11:57:59
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\ops
+LastWriteTime : 30/03/2026 09:11:33
+[2026-03-30 16:13:55] 
+
+FullName      : C:\apps\leadtracker\web.config
+LastWriteTime : 30/03/2026 14:44:03
+Length        : 911
+[2026-03-30 16:13:55] === Deploy complete ===
+[2026-03-30 16:13:55] Backup available at: C:\apps\leadtracker\backup-20260330-161333
+[2026-03-30 16:13:58] Log written to: C:\apps\leadtracker\deploy-20260330-161333.log
