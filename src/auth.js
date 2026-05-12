@@ -138,6 +138,13 @@ function getAuthInspection(req, config) {
     failureReason: null
   };
 
+  if (config.authMode === 'mock') {
+    inspection.identitySource = 'mock';
+    inspection.rawForwardedIdentity = 'mockadmin';
+    inspection.normalizedUsername = 'mockadmin';
+    return inspection;
+  }
+
   if (config.authMode === 'iis') {
     if (!trustedRequestSource) {
       inspection.failureReason = 'untrusted_proxy_source';

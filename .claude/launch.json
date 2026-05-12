@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "configurations": [
+    {
+      "name": "Lead Tracker (Mock)",
+      "type": "node",
+      "program": "server.mock.js",
+      "port": 3000
+    }
+  ]
+}

@@ -2,8 +2,6 @@
 
 const express = require('express');
 const path = require('path');
-const sql = require('mssql/msnodesqlv8');
-const ntlm = require('express-ntlm');
 
 const { createAuthCache, getAuthInspection, getRequestIdentity } = require('./auth');
 const { buildDbConfig, loadConfig } = require('./config');
@@ -12,8 +10,8 @@ const AUTH_CACHE_TTL = 5 * 60 * 1000;
 
 function createApp(options = {}) {
   const config = options.config || loadConfig();
-  const sqlModule = options.sqlModule || sql;
-  const ntlmMiddlewareFactory = options.ntlmMiddlewareFactory || ntlm;
+  const sqlModule = options.sqlModule || require('mssql/msnodesqlv8');
+  const ntlmMiddlewareFactory = options.ntlmMiddlewareFactory || require('express-ntlm');
   const dbConfig = options.dbConfig || buildDbConfig(config);
   const authCache = options.authCache || createAuthCache(AUTH_CACHE_TTL);
 
