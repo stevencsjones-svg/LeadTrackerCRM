@@ -1,0 +1,6 @@
+{
+  "type": "node",
+  "command": "node server.mock.js",
+  "port": 3000,
+  "rootDir": "."
+}
